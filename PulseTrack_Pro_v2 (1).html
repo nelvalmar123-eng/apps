@@ -1,0 +1,328 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no">
+<meta name="theme-color" content="#090d12">
+<title>PulseTrack Pro 2.0</title>
+<script src="https://cdn.tailwindcss.com"></script>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.2/css/all.min.css">
+<style>
+:root{--bg:#090d12;--panel:#111821;--panel2:#0d141c;--line:#202b36;--muted:#8190a0;--text:#eef4f8;--accent:#34d399;--accent2:#22d3ee;--warning:#f59e0b;--danger:#fb7185;--purple:#a78bfa}
+*{box-sizing:border-box}html{background:var(--bg)}body{margin:0;background:radial-gradient(circle at 50% -10%,#10221d 0,#090d12 34%);color:var(--text);font-family:Inter,system-ui,sans-serif;-webkit-tap-highlight-color:transparent}button,input{font:inherit}button{cursor:pointer}::-webkit-scrollbar{width:0;height:0}.app{max-width:560px;margin:auto;min-height:100vh}.glass{background:rgba(17,24,33,.86);border:1px solid rgba(255,255,255,.06);box-shadow:0 16px 40px rgba(0,0,0,.18);backdrop-filter:blur(14px)}.soft{background:var(--panel2);border:1px solid var(--line)}.hidden{display:none!important}.fade{animation:fade .22s ease-out}@keyframes fade{from{opacity:0;transform:translateY(7px)}to{opacity:1;transform:none}}.progress{height:8px;background:#1b2530;border-radius:99px;overflow:hidden}.progress>div{height:100%;background:linear-gradient(90deg,var(--accent),#63e6be);border-radius:99px;transition:.25s}.icon-btn{width:40px;height:40px;border-radius:13px;background:#141d27;color:#aab7c4;border:1px solid #24303c;display:inline-flex;align-items:center;justify-content:center}.pill{padding:6px 10px;border-radius:999px;font-size:11px;font-weight:700;background:#15221d;color:#70e3b6}.nav{position:fixed;left:50%;bottom:12px;transform:translateX(-50%);width:min(540px,calc(100% - 20px));padding:7px;border-radius:22px;z-index:40}.nav button{flex:1;padding:9px 5px;border-radius:15px;color:#6f7d8b;background:transparent}.nav button.active{color:#08140f;background:#35d399;font-weight:700}.nav small{display:block;margin-top:3px;font-size:10px}.fab{position:fixed;right:max(18px,calc((100% - 560px)/2 + 12px));bottom:88px;z-index:35;width:54px;height:54px;border-radius:18px;background:#34d399;color:#04120c;box-shadow:0 12px 30px rgba(52,211,153,.25);display:flex;align-items:center;justify-content:center;font-size:19px}.modal-bg{position:fixed;inset:0;background:rgba(3,6,9,.72);backdrop-filter:blur(8px);z-index:100;display:flex;align-items:center;justify-content:center;padding:18px}.modal{width:min(100%,430px);border-radius:24px;padding:20px;background:#111821;border:1px solid #283541;box-shadow:0 24px 70px rgba(0,0,0,.45)}.field{width:100%;background:#0b1117;border:1px solid #273441;color:#eef4f8;border-radius:14px;padding:12px 13px;outline:none}.field:focus{border-color:#34d399;box-shadow:0 0 0 3px rgba(52,211,153,.1)}.btn{border:0;border-radius:14px;padding:12px 14px;font-weight:700}.btn-primary{background:#34d399;color:#05140d}.btn-secondary{background:#18212b;color:#d5dce3;border:1px solid #283541}.btn-danger{background:rgba(251,113,133,.1);color:#fb7185;border:1px solid rgba(251,113,133,.18)}.metric{padding:12px;border-radius:17px;background:#0e151d;border:1px solid #202c38}.metric .label{font-size:11px;color:var(--muted)}.metric .value{font-weight:800;font-size:19px;margin-top:3px}.section-title{font-size:16px;font-weight:800}.muted{color:var(--muted)}.tiny{font-size:11px}.check{width:28px;height:28px;border-radius:10px;display:flex;align-items:center;justify-content:center;border:1px solid #344351;color:transparent}.check.done{background:#34d399;color:#05140d;border-color:#34d399}.exercise{border-radius:20px;padding:15px;background:#101820;border:1px solid #24303c}.setrow{display:grid;grid-template-columns:34px 1fr 1fr 38px;gap:7px;align-items:center}.setinput{width:100%;height:42px;border-radius:12px;background:#0b1117;border:1px solid #202c38;color:white;text-align:center;outline:none}.setinput:focus{border-color:#34d399}.ring{width:88px;height:88px;position:relative}.ring svg{transform:rotate(-90deg)}.ring .center{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800}.toast{position:fixed;left:50%;bottom:92px;transform:translateX(-50%) translateY(10px);background:#f4f7f8;color:#08110d;padding:10px 14px;border-radius:13px;font-size:12px;font-weight:800;z-index:120;opacity:0;pointer-events:none;transition:.2s}.toast.show{opacity:1;transform:translateX(-50%) translateY(0)}
+</style>
+
+<style id="premium-theme">
+:root{
+  --bg:#090A0B;
+  --bg2:#0E0F11;
+  --panel:#141517;
+  --panel2:#1A1B1E;
+  --panel3:#101114;
+  --line:#27282C;
+  --line2:#303136;
+  --muted:#96979D;
+  --muted2:#6F7077;
+  --text:#F4F4EF;
+  --accent:#D7FF4F;
+  --accentDark:#182000;
+  --cyan:#85D7FF;
+  --orange:#FFB45B;
+  --red:#FF6B73;
+}
+html{background:var(--bg)!important}
+body{
+  background:
+    radial-gradient(800px 360px at 50% -120px,rgba(215,255,79,.09),transparent 65%),
+    radial-gradient(500px 260px at 100% 8%,rgba(133,215,255,.05),transparent 65%),
+    var(--bg)!important;
+  color:var(--text)!important;
+  letter-spacing:-.01em;
+}
+body:before{content:"";position:fixed;inset:0;pointer-events:none;background:linear-gradient(rgba(255,255,255,.012) 1px,transparent 1px);background-size:100% 4px;opacity:.12;mix-blend-mode:screen}
+.app{max-width:620px}
+header{padding-top:18px!important}
+header>div:first-child{padding:2px 2px}
+#hello{font-size:28px!important;letter-spacing:-.045em!important;font-weight:850!important}
+#greeting{color:#7F8086!important;letter-spacing:.22em!important}
+.icon-btn{
+  width:42px;height:42px;border-radius:14px;background:#151619!important;border:1px solid #27282C!important;color:#B7B8BD!important;
+  box-shadow:0 6px 18px rgba(0,0,0,.18);transition:.18s
+}
+.icon-btn:hover{transform:translateY(-1px);background:#1B1C20!important;color:var(--text)!important}
+header .glass{
+  background:rgba(20,21,23,.88)!important;border:1px solid #292A2E!important;box-shadow:0 14px 30px rgba(0,0,0,.18)!important;border-radius:18px!important
+}
+header .glass .icon-btn{box-shadow:none}
+main{padding-bottom:10px}
+.glass{
+  background:linear-gradient(145deg,rgba(22,23,25,.96),rgba(15,16,18,.96))!important;
+  border:1px solid #292A2E!important;
+  box-shadow:0 14px 38px rgba(0,0,0,.22)!important;
+  backdrop-filter:blur(18px)
+}
+.soft,.metric,.exercise,.setinput,.field{
+  background:var(--panel3)!important;border-color:#292A2E!important
+}
+.metric{border-radius:16px!important;padding:13px!important}
+.metric .value{font-size:18px!important;color:#F4F4EF}
+.metric .label{color:#85868C!important}
+.section-title{font-size:15px!important;letter-spacing:-.01em}
+.muted{color:var(--muted)!important}
+.tiny{color:var(--muted2)}
+.progress{height:7px!important;background:#24252A!important}
+.progress>div{background:linear-gradient(90deg,#B8E52D,#E3FF85)!important}
+.ring svg circle:first-child{stroke:#26272B!important}
+.ring svg circle:last-child{stroke:var(--accent)!important}
+.ring .center{color:var(--text)}
+.pill{background:#242C0C!important;color:#D7FF4F!important;border:1px solid #394513}
+.btn{border-radius:14px!important;min-height:44px;transition:.18s}
+.btn-primary{background:var(--accent)!important;color:#111500!important;border:1px solid var(--accent)!important;box-shadow:0 8px 24px rgba(215,255,79,.14)}
+.btn-primary:hover{filter:brightness(1.04);transform:translateY(-1px)}
+.btn-secondary{background:#1B1C20!important;color:#E8E8E4!important;border:1px solid #303136!important}
+.btn-danger{background:rgba(255,107,115,.07)!important;color:#FF7F86!important;border-color:rgba(255,107,115,.2)!important}
+.nav{
+  bottom:14px!important;border-radius:24px!important;padding:7px!important;background:rgba(18,19,21,.94)!important;border:1px solid #2A2B2F!important;
+  box-shadow:0 18px 50px rgba(0,0,0,.42)!important
+}
+.nav button{color:#74757B!important;border-radius:17px!important;padding:10px 5px!important}
+.nav button.active{color:#171A08!important;background:var(--accent)!important;box-shadow:0 5px 18px rgba(215,255,79,.16)}
+.nav i{font-size:15px}
+.nav small{font-size:10px!important;font-weight:750}
+.fab{
+  right:max(18px,calc((100% - 620px)/2 + 12px))!important;bottom:92px!important;width:56px!important;height:56px!important;border-radius:18px!important;
+  background:var(--accent)!important;color:#151A04!important;box-shadow:0 14px 35px rgba(215,255,79,.2)!important
+}
+/* Hero dashboard */
+#main>section:first-child .glass.rounded-\[26px\]{
+  padding:22px!important;border-radius:30px!important;
+  background:
+    radial-gradient(260px 180px at 100% 0%,rgba(215,255,79,.10),transparent 70%),
+    linear-gradient(145deg,#17191B,#111214)!important;
+  border-color:#32342F!important;
+}
+#main>section:first-child .text-4xl{font-size:48px!important;letter-spacing:-.07em!important;line-height:1!important}
+#main>section:first-child .ring{width:94px;height:94px}
+#main>section:first-child .ring svg{width:94px;height:94px}
+#main>section:first-child .ring .center{font-size:15px}
+#main>section:first-child .grid.grid-cols-4 .metric{background:#121316!important}
+#main>section:first-child .grid.grid-cols-4 .metric .text-sm{filter:grayscale(.05)}
+#main>section:first-child .grid.grid-cols-2 button.glass{min-height:128px;position:relative;overflow:hidden}
+#main>section:first-child .grid.grid-cols-2 button.glass:after{content:"";position:absolute;right:-24px;bottom:-30px;width:110px;height:110px;border-radius:50%;background:rgba(215,255,79,.055)}
+#main>section:first-child .grid.grid-cols-2 button.glass:nth-child(2):after{background:rgba(133,215,255,.045)}
+#main>section:first-child .grid.grid-cols-2 button.glass .text-[#D7FF4F]{color:var(--accent)!important}
+#main>section:first-child .grid.grid-cols-2 button.glass .text-[#85D7FF]{color:var(--cyan)!important}
+#main>section:first-child .grid .text-[#D7FF4F]{color:var(--accent)!important}
+#main>section:first-child .grid .text-[#85D7FF]{color:var(--cyan)!important}
+/* hydration */
+#main .text-[#85D7FF]{color:var(--cyan)!important}
+/* workout */
+.exercise{border-radius:22px!important;padding:17px!important;background:linear-gradient(145deg,#15171A,#101113)!important}
+.exercise .text-lg{font-size:17px!important}
+.setrow{background:#0E0F11;border-radius:14px;padding:5px;margin-top:4px}
+.setinput{height:44px;border-radius:11px!important;background:#141518!important}
+.setinput:focus{border-color:#D7FF4F!important;box-shadow:0 0 0 3px rgba(215,255,79,.08)!important}
+/* inputs */
+.field{border-radius:14px!important;background:#0D0E10!important;color:#F3F3EE!important}
+.field:focus{border-color:#D7FF4F!important;box-shadow:0 0 0 3px rgba(215,255,79,.08)!important}
+/* modal */
+.modal-bg{background:rgba(3,3,4,.78)!important;backdrop-filter:blur(14px)!important}
+.modal{background:#17181B!important;border:1px solid #303136!important;border-radius:26px!important;box-shadow:0 30px 90px rgba(0,0,0,.55)!important}
+/* stats */
+#chart{background:linear-gradient(180deg,rgba(215,255,79,.018),transparent);border-radius:18px}
+/* custom scroll and mobile rhythm */
+@media(max-width:480px){
+  #hello{font-size:25px!important}
+  main{padding-left:16px!important;padding-right:16px!important}
+  header{padding-left:16px!important;padding-right:16px!important}
+  .nav{width:calc(100% - 18px)!important}
+}
+</style>
+</head>
+<body>
+<div id="app" class="app pb-32">
+  <header class="px-5 pt-5 pb-3 sticky top-0 z-30" style="background:linear-gradient(rgba(9,13,18,.96),rgba(9,13,18,.82),transparent);backdrop-filter:blur(10px)">
+    <div class="flex items-center justify-between">
+      <div>
+        <div id="greeting" class="text-[11px] uppercase tracking-[.18em] muted font-bold">Buenos días</div>
+        <div id="hello" class="text-2xl font-extrabold tracking-tight mt-1">PulseTrack</div>
+      </div>
+      <button class="icon-btn" onclick="openSettings()"><i class="fa-solid fa-sliders"></i></button>
+    </div>
+    <div class="glass rounded-[18px] mt-4 p-2 flex items-center gap-2">
+      <button class="icon-btn" onclick="shiftDate(-1)"><i class="fa-solid fa-chevron-left"></i></button>
+      <button class="flex-1 py-2 text-sm font-bold" id="dateLabel" onclick="goToday()">Hoy</button>
+      <button class="icon-btn" onclick="shiftDate(1)"><i class="fa-solid fa-chevron-right"></i></button>
+    </div>
+  </header>
+
+  <main id="main" class="px-5 space-y-5"></main>
+
+  <button id="fab" class="fab" onclick="quickAction()"><i class="fa-solid fa-plus"></i></button>
+
+  <nav class="nav glass flex gap-1">
+    <button data-tab="home" onclick="switchTab('home')"><i class="fa-solid fa-house"></i><small>Inicio</small></button>
+    <button data-tab="workout" onclick="switchTab('workout')"><i class="fa-solid fa-dumbbell"></i><small>Entrenar</small></button>
+    <button data-tab="nutrition" onclick="switchTab('nutrition')"><i class="fa-solid fa-utensils"></i><small>Comer</small></button>
+    <button data-tab="stats" onclick="switchTab('stats')"><i class="fa-solid fa-chart-line"></i><small>Progreso</small></button>
+  </nav>
+</div>
+
+<div id="modalRoot"></div><div id="toast" class="toast"></div>
+
+<script>
+const KEY='pulsetrack_pro_v2';
+const USER_KEY='pulsetrack_user_v2';
+let state=loadState();
+let user=localStorage.getItem(USER_KEY)||'';
+let currentDate=new Date(); currentDate.setHours(12,0,0,0);
+let activeTab='home';
+let timer={interval:null,seconds:0,total:0,finished:false};
+
+function uid(){return Math.random().toString(36).slice(2)+Date.now().toString(36)}
+function dateKey(d=currentDate){return new Date(d).toISOString().slice(0,10)}
+function todayKey(){return new Date().toISOString().slice(0,10)}
+function emptyDay(){return {water:0,sleep:7.5,weight:null,habits:[],workout:{name:'',exercises:[]},nutrition:{kcal:0,protein:0,carbs:0,fat:0,meals:[]}}}
+function loadState(){try{return JSON.parse(localStorage.getItem(KEY))||{days:{},templates:[],settings:{waterGoal:8,kcalGoal:2500,proteinGoal:170}}}catch(e){return {days:{},templates:[],settings:{waterGoal:8,kcalGoal:2500,proteinGoal:170}}}}
+function save(){localStorage.setItem(KEY,JSON.stringify(state))}
+function getDay(key=dateKey()){if(!state.days[key]){state.days[key]=emptyDay();ensureHabits(key)}return state.days[key]}
+function ensureHabits(key){let d=state.days[key]; if(!d.habits||!d.habits.length){d.habits=(state.templates.length?state.templates:defaultHabits()).map(x=>({id:uid(),text:x,done:false}))}}
+function defaultHabits(){return ['Leer 10 páginas','No usar celular al despertar','Dormir 7–8 horas']}
+function fmtDate(d){return new Intl.DateTimeFormat('es-CL',{weekday:'short',day:'numeric',month:'short'}).format(d).replace(/^./,m=>m.toUpperCase())}
+function isToday(){return dateKey()===todayKey()}
+function pct(a,b){return b?Math.max(0,Math.min(100,Math.round(a/b*100))):0}
+function esc(s){return String(s??'').replace(/[&<>'"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;',"'":'&#39;','"':'&quot;'}[c]))}
+function notify(msg){const t=document.getElementById('toast');t.textContent=msg;t.classList.add('show');clearTimeout(notify.t);notify.t=setTimeout(()=>t.classList.remove('show'),1800)}
+
+function init(){
+  if(!user){openNameModal()} else document.getElementById('hello').textContent='Hola, '+user;
+  document.getElementById('greeting').textContent=new Date().getHours()<12?'Buenos días':new Date().getHours()<20?'Buenas tardes':'Buenas noches';
+  getDay();render();
+}
+function render(){
+  document.getElementById('dateLabel').textContent=isToday()?'Hoy':fmtDate(currentDate);
+  document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.tab===activeTab));
+  const main=document.getElementById('main');
+  main.innerHTML=activeTab==='home'?homeView():activeTab==='workout'?workoutView():activeTab==='nutrition'?nutritionView():statsView();
+  if(activeTab==='stats')drawChart();
+}
+function switchTab(tab){activeTab=tab;render()}
+function shiftDate(n){currentDate.setDate(currentDate.getDate()+n);getDay();render()}
+function goToday(){currentDate=new Date();currentDate.setHours(12,0,0,0);getDay();render()}
+
+function dayProgress(d){
+  const habitPct=d.habits.length?d.habits.filter(x=>x.done).length/d.habits.length:0;
+  const waterPct=Math.min(1,d.water/state.settings.waterGoal);
+  const workoutSets=d.workout.exercises.reduce((a,e)=>a+e.sets.filter(s=>s.done).length,0);
+  const workoutTarget=d.workout.exercises.length?Math.max(1,d.workout.exercises.length*3):1;
+  const workoutPct=Math.min(1,workoutSets/workoutTarget);
+  const nutritionPct=d.nutrition.protein?Math.min(1,d.nutrition.protein/state.settings.proteinGoal):0;
+  return Math.round((habitPct+waterPct+workoutPct+nutritionPct)/4*100)
+}
+function streak(){
+  let n=0,d=new Date();d.setHours(12,0,0,0);
+  while(true){const k=d.toISOString().slice(0,10),x=state.days[k];if(!x||dayProgress(x)<70)break;n++;d.setDate(d.getDate()-1)}return n
+}
+function homeView(){const d=getDay(),p=dayProgress(d),habitDone=d.habits.filter(x=>x.done).length,sets=d.workout.exercises.reduce((a,e)=>a+e.sets.filter(s=>s.done).length,0);return `
+<section class="fade space-y-5">
+  <div class="glass rounded-[26px] p-5">
+    <div class="flex items-center justify-between">
+      <div><div class="text-[11px] muted uppercase tracking-[.16em] font-bold">Tu día</div><div class="text-4xl font-extrabold mt-1">${p}%</div><div class="text-xs muted mt-1">${habitDone}/${d.habits.length} hábitos · ${sets} series</div></div>
+      <div class="ring"><svg width="88" height="88"><circle cx="44" cy="44" r="36" fill="none" stroke="#1d2934" stroke-width="8"/><circle cx="44" cy="44" r="36" fill="none" stroke="#34d399" stroke-width="8" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="${226-(226*p/100)}"/></svg><div class="center">${p}%</div></div>
+    </div>
+    <div class="progress mt-5"><div style="width:${p}%"></div></div>
+    <div class="grid grid-cols-4 gap-2 mt-4">
+      ${metric('💧',d.water+'/'+state.settings.waterGoal,'Agua')}
+      ${metric('🏋️',sets,'Series')}
+      ${metric('🥩',Math.round(d.nutrition.protein)+'g','Prote')}
+      ${metric('🔥',Math.round(d.nutrition.kcal),'kcal')}
+    </div>
+  </div>
+
+  <div class="grid grid-cols-2 gap-3">
+    <button class="glass rounded-[22px] p-4 text-left" onclick="switchTab('workout')"><div class="text-[#D7FF4F] text-xl"><i class="fa-solid fa-dumbbell"></i></div><div class="font-bold mt-3">Entrenar</div><div class="tiny muted mt-1">${d.workout.exercises.length?'Continuar rutina':'Crear rutina'}</div></button>
+    <button class="glass rounded-[22px] p-4 text-left" onclick="switchTab('nutrition')"><div class="text-[#85D7FF] text-xl"><i class="fa-solid fa-utensils"></i></div><div class="font-bold mt-3">Nutrición</div><div class="tiny muted mt-1">${d.nutrition.meals.length} comidas hoy</div></button>
+  </div>
+
+  <div class="glass rounded-[22px] p-4">
+    <div class="flex items-center justify-between mb-3"><div class="section-title">Hábitos de hoy</div><div class="pill">Racha ${streak()} días</div></div>
+    <div class="space-y-2">${d.habits.map((h,i)=>`<button onclick="toggleHabit(${i})" class="w-full soft rounded-[15px] p-3 flex items-center gap-3 text-left"><span class="check ${h.done?'done':''}"><i class="fa-solid fa-check text-xs"></i></span><span class="flex-1 text-sm ${h.done?'line-through text-slate-500':''}">${esc(h.text)}</span><i class="fa-solid fa-chevron-right text-[10px] muted"></i></button>`).join('')}</div>
+    <button onclick="addHabit()" class="w-full mt-3 btn btn-secondary"><i class="fa-solid fa-plus mr-2"></i>Añadir hábito</button>
+  </div>
+
+  <div class="glass rounded-[22px] p-4">
+    <div class="flex items-center justify-between"><div class="section-title">Hidratación</div><div class="text-sm font-extrabold text-[#85D7FF]">${d.water}/${state.settings.waterGoal}</div></div>
+    <div class="flex gap-2 mt-4">${Array.from({length:state.settings.waterGoal},(_,i)=>`<button onclick="setWater(${i+1})" class="flex-1 h-11 rounded-[12px] border ${i<d.water?'border-cyan-300 bg-cyan-300/10 text-[#85D7FF]':'border-slate-700 bg-slate-950/40 text-slate-700'}"><i class="fa-solid fa-droplet"></i></button>`).join('')}</div>
+  </div>
+
+  <div class="glass rounded-[22px] p-4">
+    <div class="flex items-center justify-between"><div class="section-title">Resumen</div><div class="tiny muted">${fmtDate(currentDate)}</div></div>
+    <div class="grid grid-cols-3 gap-2 mt-3">${metric('🔥',Math.round(d.nutrition.kcal),'kcal')}${metric('🥩',Math.round(d.nutrition.protein)+'g','proteína')}${metric('😴',d.sleep+'h','sueño')}</div>
+  </div>
+</section>`}
+function metric(icon,val,label){return `<div class="metric"><div class="text-sm">${icon}</div><div class="value">${val}</div><div class="label">${label}</div></div>`}
+
+function workoutView(){const d=getDay();return `<section class="fade space-y-4">
+  <div class="glass rounded-[24px] p-5"><div class="flex items-start justify-between"><div><div class="text-[11px] muted uppercase tracking-[.15em] font-bold">Entrenamiento</div><div class="text-2xl font-extrabold mt-1">${esc(d.workout.name||'Rutina de hoy')}</div><div class="tiny muted mt-1">${d.workout.exercises.length} ejercicios · ${d.workout.exercises.reduce((a,e)=>a+e.sets.length,0)} series</div></div><button class="icon-btn" onclick="renameWorkout()"><i class="fa-solid fa-pen"></i></button></div>
+    <div class="grid grid-cols-3 gap-2 mt-4"><div class="metric"><div class="label">Completadas</div><div class="value">${d.workout.exercises.reduce((a,e)=>a+e.sets.filter(s=>s.done).length,0)}</div></div><div class="metric"><div class="label">Volumen</div><div class="value">${Math.round(volume(d))}</div></div><div class="metric"><div class="label">PRs</div><div class="value">${prsToday(d)}</div></div></div>
+  </div>
+  ${timerCard()}
+  <div class="flex items-center justify-between"><div class="section-title">Ejercicios</div><button class="btn btn-primary !py-2.5 !px-3.5" onclick="addExercise()"><i class="fa-solid fa-plus mr-1"></i>Ejercicio</button></div>
+  ${d.workout.exercises.length?d.workout.exercises.map((e,i)=>exerciseCard(e,i)).join(''):`<div class="glass rounded-[22px] p-8 text-center"><div class="text-4xl mb-3">🏋️</div><div class="font-bold">Empieza tu sesión</div><div class="tiny muted mt-1">Añade tu primer ejercicio y PulseTrack recordará tus pesos.</div><button class="btn btn-primary mt-4" onclick="addExercise()">Añadir ejercicio</button></div>`}
+</section>`}
+function timerCard(){return `<div class="glass rounded-[22px] p-4"><div class="flex items-center justify-between"><div><div class="text-[11px] uppercase tracking-[.14em] muted font-bold">Timer de descanso</div><div id="timerDisplay" class="text-4xl font-extrabold font-mono mt-1">${formatTime(timer.seconds)}</div></div><div class="flex gap-2"><button class="btn btn-secondary !px-3" onclick="startTimer(60)">60s</button><button class="btn btn-primary !px-3" onclick="startTimer(90)">90s</button><button class="btn btn-danger !px-3" onclick="stopTimer()"><i class="fa-solid fa-stop"></i></button></div></div></div>`}
+function exerciseCard(e,i){const d=getDay();const last=previousBest(e.name,dateKey());const vol=e.sets.reduce((a,s)=>a+(Number(s.weight)||0)*(Number(s.reps)||0),0);return `<div class="exercise"><div class="flex items-center justify-between gap-3"><div><div class="font-extrabold text-lg">${esc(e.name)}</div><div class="tiny muted mt-1">${last?`Última vez: ${last.weight} kg × ${last.reps}`:'Primera vez'} · ${Math.round(vol)} kg volumen</div></div><div class="flex gap-1"><button class="icon-btn !w-9 !h-9" onclick="addSet(${i})"><i class="fa-solid fa-plus"></i></button><button class="icon-btn !w-9 !h-9" onclick="deleteExercise(${i})"><i class="fa-solid fa-trash"></i></button></div></div>
+  <div class="grid grid-cols-[34px_1fr_1fr_38px] gap-2 text-[10px] muted uppercase tracking-wider mt-4 px-1"><span>Set</span><span class="text-center">kg</span><span class="text-center">reps</span><span></span></div>
+  <div class="space-y-2 mt-1">${e.sets.map((s,j)=>`<div class="setrow"><div class="text-center font-bold muted">${j+1}</div><input class="setinput" type="number" inputmode="decimal" value="${esc(s.weight)}" oninput="updateSet(${i},${j},'weight',this.value)"><input class="setinput" type="number" inputmode="numeric" value="${esc(s.reps)}" oninput="updateSet(${i},${j},'reps',this.value)"><button onclick="toggleSet(${i},${j})" class="h-[42px] rounded-[12px] border ${s.done?'bg-emerald-400 border-emerald-400 text-emerald-950':'bg-slate-950/40 border-slate-700 text-slate-600'}"><i class="fa-solid fa-check"></i></button></div>`).join('')}</div></div>`}
+function volume(d){return d.workout.exercises.reduce((a,e)=>a+e.sets.reduce((b,s)=>b+(Number(s.weight)||0)*(Number(s.reps)||0),0),0)}
+function prsToday(d){return d.workout.exercises.filter(e=>e.sets.some(s=>s.done&&isPR(e.name,s))).length}
+function isPR(name,s){if(!(Number(s.weight)>0&&Number(s.reps)>0))return false;let best=0;Object.values(state.days).forEach(d=>d.workout?.exercises?.filter(e=>e.name.toLowerCase()===name.toLowerCase()).forEach(e=>e.sets.forEach(x=>best=Math.max(best,(Number(x.weight)||0)*(Number(x.reps)||0)))));return Number(s.weight)*Number(s.reps)>=best}
+function previousBest(name,before){let best=null;const keys=Object.keys(state.days).filter(k=>k<before).sort().reverse();for(const k of keys){for(const e of state.days[k].workout?.exercises||[]){if(e.name.toLowerCase()===name.toLowerCase()){for(const s of e.sets){if(Number(s.weight)>0&&Number(s.reps)>0){best={weight:s.weight,reps:s.reps};break}}}if(best)break}if(best)break}return best}
+
+function nutritionView(){const d=getDay(),s=state.settings;return `<section class="fade space-y-4"><div class="glass rounded-[24px] p-5"><div class="flex items-center justify-between"><div><div class="text-[11px] muted uppercase tracking-[.15em] font-bold">Nutrición</div><div class="text-3xl font-extrabold mt-1">${Math.round(d.nutrition.kcal)} kcal</div><div class="tiny muted mt-1">Meta ${s.kcalGoal} kcal</div></div><div class="ring"><svg width="88" height="88"><circle cx="44" cy="44" r="36" fill="none" stroke="#1d2934" stroke-width="8"/><circle cx="44" cy="44" r="36" fill="none" stroke="#22d3ee" stroke-width="8" stroke-linecap="round" stroke-dasharray="226" stroke-dashoffset="${226-(226*pct(d.nutrition.kcal,s.kcalGoal)/100)}"/></svg><div class="center">${pct(d.nutrition.kcal,s.kcalGoal)}%</div></div></div><div class="progress mt-4"><div style="width:${pct(d.nutrition.kcal,s.kcalGoal)}%;background:linear-gradient(90deg,#22d3ee,#67e8f9)"></div></div></div>
+<div class="grid grid-cols-3 gap-2">${metric('🥩',Math.round(d.nutrition.protein)+'g','Proteína')}${metric('🍚',Math.round(d.nutrition.carbs)+'g','Carbos')}${metric('🥑',Math.round(d.nutrition.fat)+'g','Grasas')}</div>
+<div class="glass rounded-[22px] p-4"><div class="flex items-center justify-between mb-3"><div class="section-title">Comidas</div><button class="btn btn-primary !py-2 !px-3" onclick="addMeal()"><i class="fa-solid fa-plus"></i></button></div>${d.nutrition.meals.length?d.nutrition.meals.map((m,i)=>`<div class="soft rounded-[14px] p-3 mb-2 flex items-center gap-3"><div class="w-10 h-10 rounded-[12px] bg-slate-900 flex items-center justify-center">${mealIcon(m.type)}</div><div class="flex-1"><div class="font-bold text-sm">${esc(m.name)}</div><div class="tiny muted">${m.kcal} kcal · ${m.protein}g proteína</div></div><button class="text-slate-500 p-2" onclick="deleteMeal(${i})"><i class="fa-solid fa-trash"></i></button></div>`).join(''):`<div class="text-center py-7 muted text-sm">Aún no hay comidas registradas.</div>`}</div>
+<div class="glass rounded-[22px] p-4"><div class="section-title mb-3">Acceso rápido</div><div class="grid grid-cols-2 gap-2"><button class="btn btn-secondary" onclick="quickMeal('Desayuno',450,25)">Desayuno</button><button class="btn btn-secondary" onclick="quickMeal('Almuerzo',700,40)">Almuerzo</button><button class="btn btn-secondary" onclick="quickMeal('Cena',550,35)">Cena</button><button class="btn btn-secondary" onclick="quickMeal('Snack',200,20)">Snack</button></div></div></section>`}
+function mealIcon(t){return t==='Desayuno'?'🥣':t==='Almuerzo'?'🍗':t==='Cena'?'🍽️':'🥤'}
+
+function statsView(){const days=lastNDays(7),avg=Math.round(days.reduce((a,d)=>a+dayProgress(d),0)/7),totalVol=Math.round(days.reduce((a,d)=>a+volume(d),0)),sessions=days.filter(d=>d.workout.exercises.some(e=>e.sets.some(s=>s.done))).length;return `<section class="fade space-y-4"><div class="glass rounded-[24px] p-5"><div class="text-[11px] muted uppercase tracking-[.15em] font-bold">Progreso</div><div class="text-3xl font-extrabold mt-1">Últimos 7 días</div><div class="grid grid-cols-3 gap-2 mt-4">${metric('📈',avg+'%','Adherencia')}${metric('🏋️',sessions,'Entrenos')}${metric('⚡',totalVol,'Volumen')}</div></div><div class="glass rounded-[22px] p-4"><div class="section-title">Evolución diaria</div><canvas id="chart" height="190" class="w-full mt-3"></canvas></div><div class="glass rounded-[22px] p-4"><div class="section-title">Logros</div><div class="grid grid-cols-2 gap-2 mt-3"><div class="soft rounded-[15px] p-3"><div class="text-2xl">🔥</div><div class="font-bold mt-1">Racha ${streak()}</div><div class="tiny muted">días actuales</div></div><div class="soft rounded-[15px] p-3"><div class="text-2xl">🏆</div><div class="font-bold mt-1">${Object.values(state.days).reduce((a,d)=>a+d.workout.exercises.reduce((b,e)=>b+e.sets.filter(s=>s.done).length,0),0)}</div><div class="tiny muted">series completadas</div></div></div></div></section>`}
+function lastNDays(n){const out=[];for(let i=n-1;i>=0;i--){const d=new Date();d.setHours(12,0,0,0);d.setDate(d.getDate()-i);out.push(state.days[d.toISOString().slice(0,10)]||emptyDay())}return out}
+function drawChart(){requestAnimationFrame(()=>{const c=document.getElementById('chart');if(!c)return;const ctx=c.getContext('2d'),w=c.clientWidth*devicePixelRatio,h=c.height*devicePixelRatio;c.width=w;c.height=h;ctx.scale(devicePixelRatio,devicePixelRatio);const ww=c.clientWidth,hh=c.height,vals=lastNDays(7).map(dayProgress);ctx.clearRect(0,0,ww,hh);ctx.strokeStyle='#26323e';ctx.lineWidth=1;for(let i=1;i<4;i++){const y=20+i*(hh-35)/4;ctx.beginPath();ctx.moveTo(10,y);ctx.lineTo(ww-10,y);ctx.stroke()}const pts=vals.map((v,i)=>({x:12+i*(ww-24)/6,y:hh-22-v/100*(hh-45)}));ctx.beginPath();pts.forEach((p,i)=>i?ctx.lineTo(p.x,p.y):ctx.moveTo(p.x,p.y));ctx.strokeStyle='#34d399';ctx.lineWidth=3;ctx.stroke();pts.forEach(p=>{ctx.beginPath();ctx.arc(p.x,p.y,4,0,Math.PI*2);ctx.fillStyle='#34d399';ctx.fill()})})}
+
+function toggleHabit(i){const d=getDay();d.habits[i].done=!d.habits[i].done;save();render();notify(d.habits[i].done?'Hábito completado':'Hábito pendiente')}
+function addHabit(){modal('Nuevo hábito','Nombre del hábito','Añadir',(v)=>{if(!v.trim())return;state.templates=[...new Set([...(state.templates||[]),v.trim()])];getDay().habits.push({id:uid(),text:v.trim(),done:false});save();render();})}
+function setWater(n){getDay().water=getDay().water===n?n-1:n;save();render();notify('Hidratación actualizada')}
+function renameWorkout(){modal('Nombre de rutina','Ej.: Push A','Guardar',(v)=>{getDay().workout.name=v.trim();save();render()})}
+function addExercise(){modal('Nuevo ejercicio','Ej.: Press banca','Añadir',(v)=>{if(!v.trim())return;getDay().workout.exercises.push({id:uid(),name:v.trim(),sets:[{weight:'',reps:'',done:false}]});save();render();})}
+function addSet(i){const e=getDay().workout.exercises[i],last=e.sets[e.sets.length-1]||{};e.sets.push({weight:last.weight||'',reps:last.reps||'',done:false});save();render()}
+function deleteExercise(i){confirmBox('Eliminar ejercicio','Se eliminarán sus series de este día.',()=>{getDay().workout.exercises.splice(i,1);save();render()})}
+function updateSet(e,s,f,v){getDay().workout.exercises[e].sets[s][f]=v;save()}
+function toggleSet(e,s){const set=getDay().workout.exercises[e].sets[s];set.done=!set.done;save();if(set.done){startTimer(90);notify('Serie completada · descanso 90s');}render()}
+function startTimer(sec){clearInterval(timer.interval);timer.seconds=sec;timer.total=sec;timer.finished=false;updateTimerDOM();timer.interval=setInterval(()=>{timer.seconds--;updateTimerDOM();if(timer.seconds<=0){clearInterval(timer.interval);timer.finished=true;timer.seconds=0;updateTimerDOM();if(navigator.vibrate)navigator.vibrate([200,100,200]);notify('¡Descanso terminado!') }},1000)}
+function stopTimer(){clearInterval(timer.interval);timer.seconds=0;timer.finished=false;updateTimerDOM()}
+function updateTimerDOM(){const el=document.getElementById('timerDisplay');if(el)el.textContent=formatTime(timer.seconds)}
+function formatTime(s){return String(Math.floor(s/60)).padStart(2,'0')+':'+String(Math.max(0,s%60)).padStart(2,'0')}
+function addMeal(){modalMeal()}
+function modalMeal(){const root=document.getElementById('modalRoot');root.innerHTML=`<div class="modal-bg"><div class="modal"><div class="text-xl font-extrabold">Añadir comida</div><div class="space-y-2 mt-4"><input id="mName" class="field" placeholder="Nombre"><div class="grid grid-cols-2 gap-2"><input id="mK" class="field" type="number" placeholder="Kcal"><input id="mP" class="field" type="number" placeholder="Proteína g"><input id="mC" class="field" type="number" placeholder="Carbos g"><input id="mF" class="field" type="number" placeholder="Grasas g"></div></div><div class="grid grid-cols-2 gap-2 mt-5"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-primary" onclick="saveMeal()">Guardar</button></div></div></div>`;document.getElementById('mName').focus()}
+function saveMeal(){const n=document.getElementById('mName').value.trim();if(!n)return;const d=getDay();d.nutrition.meals.push({id:uid(),name:n,type:'Comida',kcal:Number(document.getElementById('mK').value)||0,protein:Number(document.getElementById('mP').value)||0,carbs:Number(document.getElementById('mC').value)||0,fat:Number(document.getElementById('mF').value)||0});recalcNutrition(d);save();closeModal();render();notify('Comida añadida')}
+function quickMeal(name,kcal,protein){const d=getDay();d.nutrition.meals.push({id:uid(),name,type:name,kcal,protein,carbs:0,fat:0});recalcNutrition(d);save();render();notify(name+' añadido')}
+function deleteMeal(i){const d=getDay();d.nutrition.meals.splice(i,1);recalcNutrition(d);save();render()}
+function recalcNutrition(d){d.nutrition.kcal=d.nutrition.meals.reduce((a,m)=>a+(Number(m.kcal)||0),0);d.nutrition.protein=d.nutrition.meals.reduce((a,m)=>a+(Number(m.protein)||0),0);d.nutrition.carbs=d.nutrition.meals.reduce((a,m)=>a+(Number(m.carbs)||0),0);d.nutrition.fat=d.nutrition.meals.reduce((a,m)=>a+(Number(m.fat)||0),0)}
+function quickAction(){if(activeTab==='home'){const d=getDay();if(d.water<state.settings.waterGoal)setWater(d.water+1);else notify('Objetivo de agua completado 💧')}else if(activeTab==='workout')addExercise();else if(activeTab==='nutrition')addMeal();else switchTab('home')}
+function openNameModal(){modal('Bienvenido a PulseTrack','Tu nombre','Comenzar',v=>{if(v.trim()){user=v.trim();localStorage.setItem(USER_KEY,user);document.getElementById('hello').textContent='Hola, '+user;render() }},false,true)}
+function openSettings(){const s=state.settings;const root=document.getElementById('modalRoot');root.innerHTML=`<div class="modal-bg"><div class="modal"><div class="flex items-center justify-between"><div class="text-xl font-extrabold">Ajustes</div><button class="icon-btn !w-9 !h-9" onclick="closeModal()">×</button></div><div class="space-y-3 mt-5"><label class="tiny muted">Nombre<input id="setUser" class="field mt-1" value="${esc(user)}"></label><label class="tiny muted">Meta agua (vasos)<input id="setWater" class="field mt-1" type="number" value="${s.waterGoal}"></label><label class="tiny muted">Meta calorías<input id="setKcal" class="field mt-1" type="number" value="${s.kcalGoal}"></label><label class="tiny muted">Meta proteína (g)<input id="setProt" class="field mt-1" type="number" value="${s.proteinGoal}"></label></div><div class="grid grid-cols-2 gap-2 mt-5"><button class="btn btn-secondary" onclick="exportData()">Exportar</button><button class="btn btn-primary" onclick="saveSettings()">Guardar</button></div><button class="btn btn-danger w-full mt-2" onclick="resetApp()">Borrar todos los datos</button></div></div>`}
+function saveSettings(){user=document.getElementById('setUser').value.trim()||user;localStorage.setItem(USER_KEY,user);state.settings.waterGoal=Math.max(1,Number(document.getElementById('setWater').value)||8);state.settings.kcalGoal=Math.max(1,Number(document.getElementById('setKcal').value)||2500);state.settings.proteinGoal=Math.max(1,Number(document.getElementById('setProt').value)||170);save();closeModal();document.getElementById('hello').textContent='Hola, '+user;render();notify('Ajustes guardados')}
+function exportData(){const blob=new Blob([JSON.stringify({state,user},null,2)],{type:'application/json'});const a=document.createElement('a');a.href=URL.createObjectURL(blob);a.download='pulsetrack-backup.json';a.click();URL.revokeObjectURL(a.href);notify('Backup exportado')}
+function resetApp(){confirmBox('Borrar datos','Esta acción elimina el historial local.',()=>{localStorage.removeItem(KEY);localStorage.removeItem(USER_KEY);location.reload()})}
+function modal(title,placeholder,ok,cb,showCancel=true,focus=true){const root=document.getElementById('modalRoot');root.innerHTML=`<div class="modal-bg"><div class="modal"><div class="text-xl font-extrabold">${esc(title)}</div><div class="tiny muted mt-1">${esc(placeholder)}</div><input id="modalInput" class="field mt-4" placeholder="${esc(placeholder)}"><div class="grid ${showCancel?'grid-cols-2':'grid-cols-1'} gap-2 mt-5">${showCancel?'<button class="btn btn-secondary" onclick="closeModal()">Cancelar</button>':''}<button class="btn btn-primary" onclick="modalDone()">${esc(ok)}</button></div></div></div>`;window.__modalCb=cb;if(focus)setTimeout(()=>document.getElementById('modalInput').focus(),60);document.getElementById('modalInput').addEventListener('keydown',e=>{if(e.key==='Enter')modalDone()})}
+function modalDone(){const v=document.getElementById('modalInput').value;const cb=window.__modalCb;closeModal();cb&&cb(v)}
+function confirmBox(title,desc,cb){const root=document.getElementById('modalRoot');root.innerHTML=`<div class="modal-bg"><div class="modal"><div class="text-xl font-extrabold">${esc(title)}</div><div class="tiny muted mt-1">${esc(desc)}</div><div class="grid grid-cols-2 gap-2 mt-5"><button class="btn btn-secondary" onclick="closeModal()">Cancelar</button><button class="btn btn-danger" onclick="closeModal();(${cb.toString()})()">Eliminar</button></div></div></div>`}
+function closeModal(){document.getElementById('modalRoot').innerHTML='';window.__modalCb=null}
+window.addEventListener('beforeunload',save);
+init();
+</script>
+</body>
+</html>
