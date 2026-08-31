@@ -1,0 +1,596 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8"/>
+  <meta name="viewport" content="width=device-width,initial-scale=1"/>
+  <title>Gym & Hábitos — Tracker</title>
+  <link rel="preconnect" href="https://cdn.jsdelivr.net">
+  <style>
+    :root{
+      --bg:#0f1724;
+      --card:#111827;
+      --accent:#10b981;
+      --accent-2:#06b6d4;
+      --text:#e6eef6;
+      --muted:#9aa6b2;
+      --glass: rgba(255,255,255,0.03);
+    }
+    *{box-sizing:border-box}
+    body{
+      margin:0;
+      font-family: Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
+      background: linear-gradient(180deg,#071021 0%, #071425 100%);
+      color:var(--text);
+      padding:20px;
+    }
+    .app{
+      max-width:1100px;
+      margin:0 auto;
+      display:grid;
+      grid-template-columns: 1fr 420px;
+      gap:18px;
+    }
+    header{
+      grid-column:1/-1;
+      display:flex;
+      justify-content:space-between;
+      align-items:center;
+      gap:12px;
+      margin-bottom:6px;
+    }
+    h1{font-size:20px;margin:0}
+    .subtitle{color:var(--muted);font-size:13px}
+    .card{
+      background:var(--card);
+      border-radius:10px;
+      padding:14px;
+      box-shadow: 0 6px 22px rgba(2,6,23,0.6);
+      border:1px solid rgba(255,255,255,0.03);
+    }
+    .form-row{display:flex;gap:8px;margin-bottom:8px;align-items:center}
+    input[type=text], input[type=number], input[type=date], select, textarea {
+      background:var(--glass);
+      color:var(--text);
+      border:1px solid rgba(255,255,255,0.03);
+      padding:8px;
+      border-radius:6px;
+      width:100%;
+    }
+    textarea{resize:vertical;height:66px}
+    button{
+      background:linear-gradient(90deg,var(--accent),var(--accent-2));
+      color:#0b1220;
+      padding:8px 12px;
+      border-radius:8px;
+      border:none;
+      cursor:pointer;
+      font-weight:700;
+    }
+    small{color:var(--muted)}
+    .list{display:flex;flex-direction:column;gap:8px;max-height:300px;overflow:auto;padding-right:6px}
+    .item{background:rgba(255,255,255,0.02);padding:10px;border-radius:8px;display:flex;justify-content:space-between;align-items:flex-start;gap:8px}
+    .meta{color:var(--muted);font-size:13px}
+    .controls{display:flex;gap:8px;flex-wrap:wrap}
+    .muted-btn{background:transparent;border:1px solid rgba(255,255,255,0.04);color:var(--text);padding:6px 8px;border-radius:8px;cursor:pointer}
+    .grid{
+      display:grid;
+      gap:12px;
+    }
+    .left-col{display:flex;flex-direction:column;gap:12px}
+    .habit-row{display:flex;align-items:center;gap:8px;justify-content:space-between}
+    .habit-left{display:flex;gap:8px;align-items:center}
+    .badge{background:rgba(255,255,255,0.04);padding:6px 8px;border-radius:999px;font-weight:700}
+    .small{font-size:13px;color:var(--muted)}
+    footer{grid-column:1/-1;margin-top:14px;color:var(--muted);font-size:13px;text-align:center}
+    @media (max-width:980px){
+      .app{grid-template-columns:1fr; padding-bottom:20px}
+    }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div>
+        <h1>Gym & Hábitos — Tracker</h1>
+        <div class="subtitle">Registra entrenamientos, hábitos, peso y consulta tu progreso.</div>
+      </div>
+      <div class="controls">
+        <button id="exportBtn">Exportar JSON</button>
+        <label class="muted-btn" style="display:inline-flex;align-items:center;gap:8px;cursor:pointer">
+          Importar JSON
+          <input id="importInput" type="file" accept="application/json" style="display:none">
+        </label>
+        <button id="resetBtn" class="muted-btn">Borrar datos</button>
+      </div>
+    </header>
+
+    <!-- Columna izquierda: formularios y listas -->
+    <div class="left-col">
+
+      <!-- Formulario: nuevo entrenamiento -->
+      <div class="card">
+        <h3>Registrar entrenamiento</h3>
+        <div class="form-row">
+          <input id="workoutDate" type="date">
+          <select id="workoutType">
+            <option value="Fuerza">Fuerza</option>
+            <option value="Cardio">Cardio</option>
+            <option value="Movilidad">Movilidad</option>
+            <option value="HIIT">HIIT</option>
+            <option value="Otro">Otro</option>
+          </select>
+          <input id="workoutDuration" type="number" placeholder="min" min="1" style="width:100px">
+          <button id="addWorkoutBtn">Agregar</button>
+        </div>
+        <textarea id="workoutNotes" placeholder="Notas (peso, series, observaciones)"></textarea>
+        <small>Los entrenamientos ayudan a construir la gráfica semanal.</small>
+      </div>
+
+      <!-- Formulario: nuevo hábito -->
+      <div class="card">
+        <h3>Crear hábito</h3>
+        <div class="form-row">
+          <input id="habitName" type="text" placeholder="Ej: Beber 2L agua">
+          <input id="habitTarget" type="number" min="0" value="7" style="width:90px">
+          <button id="addHabitBtn">Crear</button>
+        </div>
+        <small>Target = veces por semana (ej. 7 para diario).</small>
+      </div>
+
+      <!-- Lista: hábitos -->
+      <div class="card">
+        <h3>Hábitos</h3>
+        <div id="habitsList" class="list">
+          <!-- items dinámicos -->
+        </div>
+      </div>
+
+      <!-- Lista: entrenamientos recientes -->
+      <div class="card">
+        <h3>Entrenamientos recientes</h3>
+        <div id="workoutsList" class="list"></div>
+      </div>
+
+    </div>
+
+    <!-- Columna derecha: gráficos y métricas -->
+    <div class="grid card">
+      <h3>Progreso</h3>
+      <canvas id="workoutChart" height="200"></canvas>
+      <div style="display:flex;gap:10px;margin-top:8px;flex-wrap:wrap">
+        <div style="flex:1">
+          <h4 style="margin:0">Estadísticas</h4>
+          <div class="small">Total entrenos: <span id="totalWorkouts">0</span></div>
+          <div class="small">Min totales: <span id="totalMins">0</span></div>
+        </div>
+        <div style="flex:1">
+          <h4 style="margin:0">Peso (opcional)</h4>
+          <div class="form-row" style="margin-top:8px">
+            <input id="weightInput" type="number" placeholder="kg" min="20" step="0.1">
+            <button id="addWeightBtn" class="muted-btn">Guardar</button>
+          </div>
+          <small id="lastWeight" class="small">Último: —</small>
+        </div>
+      </div>
+      <div style="margin-top:10px">
+        <h4 style="margin:0">Rachas y cumplimiento</h4>
+        <div id="habitStats" class="small" style="margin-top:8px">—</div>
+      </div>
+    </div>
+
+    <footer>
+      Datos guardados en localStorage en tu navegador. Puedo añadir sincronización con servidor o app móvil si quieres.
+    </footer>
+  </div>
+
+  <!-- Chart.js CDN -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.0/dist/chart.umd.min.js"></script>
+
+  <script>
+    // Aplicación Gym & Hábitos (ES)
+    (function () {
+      // Keys en localStorage
+      const STORAGE_KEY = 'gymHabitsData_v1';
+
+      // Estructura por defecto
+      const defaultData = {
+        workouts: [], // {id, dateISO, type, durationMin, notes}
+        habits: [],   // {id, name, targetPerWeek, records:[dateISO,...]}
+        weights: []   // {dateISO, kg}
+      };
+
+      // Cargar y guardar
+      function loadData() {
+        try {
+          const raw = localStorage.getItem(STORAGE_KEY);
+          if (!raw) return JSON.parse(JSON.stringify(defaultData));
+          return JSON.parse(raw);
+        } catch (e) {
+          console.error('Error cargando datos:', e);
+          return JSON.parse(JSON.stringify(defaultData));
+        }
+      }
+      function saveData() {
+        localStorage.setItem(STORAGE_KEY, JSON.stringify(data));
+        renderAll();
+      }
+
+      // Utilidades
+      function id(){ return Date.now().toString(36) + Math.random().toString(36).slice(2,8); }
+      function todayISO() {
+        const d = new Date();
+        d.setHours(0,0,0,0);
+        return d.toISOString().slice(0,10);
+      }
+      // Devuelve YYYY-WW (semana ISO, lunes inicio)
+      function weekKeyFromISO(dateISO) {
+        const d = new Date(dateISO + 'T00:00:00');
+        // ISO week algorithm
+        const target = new Date(d.valueOf());
+        const dayNr = (d.getUTCDay() + 6) % 7; // lunes=0..domingo=6
+        target.setUTCDate(target.getUTCDate() - dayNr + 3);
+        const firstThursday = new Date(target.getUTCFullYear(),0,4);
+        const diff = (target - firstThursday) / 86400000;
+        const week = 1 + Math.round(diff/7);
+        return target.getUTCFullYear() + '-W' + String(week).padStart(2,'0');
+      }
+
+      function lastNWeekKeys(n) {
+        const res = [];
+        const now = new Date();
+        now.setHours(0,0,0,0);
+        // move to monday of this week
+        const dayNr = (now.getUTCDay() + 6) % 7;
+        const monday = new Date(now);
+        monday.setUTCDate(now.getUTCDate() - dayNr);
+        for (let i = n-1; i >= 0; i--) {
+          const wkStart = new Date(monday);
+          wkStart.setUTCDate(monday.getUTCDate() - i*7);
+          // build key by taking date string and using weekKeyFromISO on that date
+          const iso = wkStart.toISOString().slice(0,10);
+          res.push(weekKeyFromISO(iso));
+        }
+        return res;
+      }
+
+      // Estado
+      let data = loadData();
+
+      // Elementos DOM
+      const workoutDate = document.getElementById('workoutDate');
+      const workoutType = document.getElementById('workoutType');
+      const workoutDuration = document.getElementById('workoutDuration');
+      const workoutNotes = document.getElementById('workoutNotes');
+      const addWorkoutBtn = document.getElementById('addWorkoutBtn');
+      const workoutsList = document.getElementById('workoutsList');
+
+      const habitName = document.getElementById('habitName');
+      const habitTarget = document.getElementById('habitTarget');
+      const addHabitBtn = document.getElementById('addHabitBtn');
+      const habitsList = document.getElementById('habitsList');
+
+      const totalWorkouts = document.getElementById('totalWorkouts');
+      const totalMins = document.getElementById('totalMins');
+
+      const exportBtn = document.getElementById('exportBtn');
+      const importInput = document.getElementById('importInput');
+      const resetBtn = document.getElementById('resetBtn');
+
+      const weightInput = document.getElementById('weightInput');
+      const addWeightBtn = document.getElementById('addWeightBtn');
+      const lastWeight = document.getElementById('lastWeight');
+      const habitStats = document.getElementById('habitStats');
+
+      // Chart
+      const ctx = document.getElementById('workoutChart').getContext('2d');
+      let chart = null;
+
+      // Inicializar fechas por defecto
+      workoutDate.value = todayISO();
+
+      // Renderers
+      function renderWorkoutsList() {
+        workoutsList.innerHTML = '';
+        const arr = [...data.workouts].sort((a,b)=> b.dateISO.localeCompare(a.dateISO));
+        arr.slice(0,50).forEach(w => {
+          const el = document.createElement('div');
+          el.className = 'item';
+          el.innerHTML = `
+            <div>
+              <div style="font-weight:700">${w.type} · ${w.durationMin} min</div>
+              <div class="meta">${w.dateISO} ${w.notes ? '· '+escapeHtml(w.notes) : ''}</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+              <button class="muted-btn" data-id="${w.id}" title="Eliminar">Eliminar</button>
+            </div>
+          `;
+          workoutsList.appendChild(el);
+        });
+        // attach delete handlers
+        workoutsList.querySelectorAll('button[data-id]').forEach(b=>{
+          b.addEventListener('click', ()=>{
+            const id = b.getAttribute('data-id');
+            data.workouts = data.workouts.filter(x=> x.id !== id);
+            saveData();
+          });
+        });
+      }
+
+      function renderHabitsList() {
+        habitsList.innerHTML = '';
+        data.habits.forEach(h => {
+          const el = document.createElement('div');
+          el.className = 'item';
+          // compute streak and weekly compliance
+          const streak = computeStreak(h);
+          const {percent, doneThisWeek} = computeHabitWeekProgress(h);
+          el.innerHTML = `
+            <div style="min-width:0">
+              <div style="display:flex;align-items:center;gap:8px">
+                <div style="font-weight:700;min-width:0;overflow:hidden;text-overflow:ellipsis">${escapeHtml(h.name)}</div>
+                <div class="badge">${h.targetPerWeek}/sem</div>
+              </div>
+              <div class="small">Racha: ${streak} · Cumplimiento semana: ${percent}% (${doneThisWeek}/${h.targetPerWeek})</div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:6px;align-items:flex-end">
+              <div style="display:flex;gap:6px">
+                <button class="muted-btn mark-btn" data-id="${h.id}">${h.records.includes(todayISO()) ? 'Desmarcar hoy' : 'Marcar hoy'}</button>
+                <button class="muted-btn view-btn" data-id="${h.id}">Ver</button>
+              </div>
+              <button class="muted-btn del-btn" data-id="${h.id}">Eliminar</button>
+            </div>
+          `;
+          habitsList.appendChild(el);
+        });
+
+        // handlers
+        habitsList.querySelectorAll('.mark-btn').forEach(b=>{
+          b.addEventListener('click', ()=>{
+            const id = b.getAttribute('data-id');
+            const h = data.habits.find(x=> x.id===id);
+            if (!h) return;
+            const today = todayISO();
+            const idx = h.records.indexOf(today);
+            if (idx === -1) h.records.push(today);
+            else h.records.splice(idx,1);
+            saveData();
+          });
+        });
+        habitsList.querySelectorAll('.view-btn').forEach(b=>{
+          b.addEventListener('click', ()=>{
+            const id = b.getAttribute('data-id');
+            const h = data.habits.find(x=> x.id===id);
+            if (!h) return;
+            // mostrar últimos 14 días y marcado
+            const days = [];
+            for (let i=13;i>=0;i--){
+              const d = new Date();
+              d.setDate(d.getDate()-i);
+              const iso = d.toISOString().slice(0,10);
+              days.push({iso, done: h.records.includes(iso)});
+            }
+            const list = days.map(d=> `${d.iso}: ${d.done ? '✓' : '-'}`).join('\n');
+            alert(`Historial (últimos 14 días) para "${h.name}":\n\n${list}`);
+          });
+        });
+        habitsList.querySelectorAll('.del-btn').forEach(b=>{
+          b.addEventListener('click', ()=>{
+            if (!confirm('Eliminar hábito?')) return;
+            const id = b.getAttribute('data-id');
+            data.habits = data.habits.filter(x=> x.id !== id);
+            saveData();
+          });
+        });
+      }
+
+      function renderStats() {
+        const total = data.workouts.length;
+        const mins = data.workouts.reduce((s,w)=> s + Number(w.durationMin||0), 0);
+        totalWorkouts.textContent = total;
+        totalMins.textContent = mins;
+
+        // peso
+        if (data.weights.length){
+          const last = [...data.weights].sort((a,b)=> b.dateISO.localeCompare(a.dateISO))[0];
+          lastWeight.textContent = `Último: ${last.kg} kg (${last.dateISO})`;
+        } else {
+          lastWeight.textContent = 'Último: —';
+        }
+
+        // habit stats summary
+        if (data.habits.length===0) {
+          habitStats.textContent = 'No hay hábitos creados.';
+        } else {
+          const parts = data.habits.map(h=>{
+            const s = computeStreak(h);
+            const {percent} = computeHabitWeekProgress(h);
+            return `${h.name}: racha ${s}, ${percent}% semana`;
+          });
+          habitStats.textContent = parts.join(' · ');
+        }
+      }
+
+      function renderChart() {
+        // build data: weeks keys for last 8 weeks
+        const weeks = lastNWeekKeys(8);
+        const counts = weeks.map(k => 0);
+        const mins = weeks.map(k=>0);
+
+        data.workouts.forEach(w=>{
+          const key = weekKeyFromISO(w.dateISO);
+          const idx = weeks.indexOf(key);
+          if (idx !== -1) {
+            counts[idx] += 1;
+            mins[idx] += Number(w.durationMin||0);
+          }
+        });
+
+        const labels = weeks.map(w => w.replace('-W',' semana '));
+        const chartData = {
+          labels,
+          datasets: [
+            { label: 'Entrenos (n)', data: counts, backgroundColor: 'rgba(16,185,129,0.8)', borderRadius:6 },
+            { label: 'Min totales', data: mins, backgroundColor: 'rgba(6,182,212,0.7)', borderRadius:6 }
+          ]
+        };
+
+        if (chart) {
+          chart.data = chartData;
+          chart.update();
+        } else {
+          chart = new Chart(ctx, {
+            type: 'bar',
+            data: chartData,
+            options: {
+              responsive:true,
+              maintainAspectRatio:false,
+              scales: {
+                x: { stacked: true, ticks:{color:'#9aa6b2'} },
+                y: { beginAtZero:true, ticks:{color:'#9aa6b2'} }
+              },
+              plugins: { legend: { labels:{color:'#9aa6b2'} } }
+            }
+          });
+        }
+      }
+
+      function renderAll(){
+        renderWorkoutsList();
+        renderHabitsList();
+        renderStats();
+        renderChart();
+      }
+
+      // Cálculos de hábitos
+      function computeStreak(habit) {
+        // cuenta días consecutivos hacia atrás incluyendo hoy
+        const s = new Set(habit.records);
+        let streak = 0;
+        let d = new Date();
+        d.setHours(0,0,0,0);
+        for (;;) {
+          const iso = d.toISOString().slice(0,10);
+          if (s.has(iso)) {
+            streak++;
+            d.setDate(d.getDate()-1);
+          } else break;
+        }
+        return streak;
+      }
+
+      function computeHabitWeekProgress(habit) {
+        // cuenta las veces hechas en la semana actual (Lun-Dom)
+        const now = new Date();
+        const dayNr = (now.getDay() + 6) % 7; // lunes=0
+        const monday = new Date(now);
+        monday.setDate(now.getDate() - dayNr);
+        monday.setHours(0,0,0,0);
+        const end = new Date(monday);
+        end.setDate(monday.getDate()+6);
+        const s = new Set(habit.records);
+        let count = 0;
+        for (let i=0;i<7;i++){
+          const d = new Date(monday);
+          d.setDate(monday.getDate()+i);
+          const iso = d.toISOString().slice(0,10);
+          if (s.has(iso)) count++;
+        }
+        const percent = habit.targetPerWeek ? Math.round(100 * Math.min(1, count / habit.targetPerWeek)) : 0;
+        return {doneThisWeek: count, percent};
+      }
+
+      // Eventos UI
+      addWorkoutBtn.addEventListener('click', ()=>{
+        const dateISO = workoutDate.value || todayISO();
+        const type = workoutType.value || 'Otro';
+        const durationMin = Number(workoutDuration.value) || 0;
+        const notes = workoutNotes.value.trim();
+        if (!durationMin) {
+          if (!confirm('Duración en minutos no indicada. Agregar igual?')) return;
+        }
+        const entry = { id: id(), dateISO, type, durationMin, notes };
+        data.workouts.push(entry);
+        // limpiar inputs
+        workoutDuration.value = '';
+        workoutNotes.value = '';
+        saveData();
+      });
+
+      addHabitBtn.addEventListener('click', ()=>{
+        const name = habitName.value.trim();
+        const target = Math.max(0, Number(habitTarget.value) || 0);
+        if (!name) {
+          alert('Nombre del hábito requerido.');
+          return;
+        }
+        const h = { id: id(), name, targetPerWeek: target, records: [] };
+        data.habits.push(h);
+        habitName.value=''; habitTarget.value='7';
+        saveData();
+      });
+
+      addWeightBtn.addEventListener('click', ()=>{
+        const kg = Number(weightInput.value);
+        if (!kg || kg <= 0) { alert('Peso inválido'); return; }
+        const entry = { dateISO: todayISO(), kg: Number(kg.toFixed(1)) };
+        data.weights.push(entry);
+        weightInput.value='';
+        saveData();
+      });
+
+      exportBtn.addEventListener('click', ()=>{
+        const blob = new Blob([JSON.stringify(data, null, 2)], {type:'application/json'});
+        const url = URL.createObjectURL(blob);
+        const a = document.createElement('a');
+        a.href = url;
+        a.download = 'gym_habits_export_' + new Date().toISOString().slice(0,10) + '.json';
+        document.body.appendChild(a); a.click(); a.remove();
+        URL.revokeObjectURL(url);
+      });
+
+      importInput.addEventListener('change', (e)=>{
+        const f = e.target.files[0];
+        if (!f) return;
+        const reader = new FileReader();
+        reader.onload = () => {
+          try {
+            const imported = JSON.parse(reader.result);
+            if (!confirm('¿Reemplazar datos actuales con el archivo importado?')) return;
+            data = imported;
+            saveData();
+            alert('Importación completada.');
+          } catch (err) {
+            alert('Error al importar: ' + err.message);
+          }
+        };
+        reader.readAsText(f);
+      });
+
+      resetBtn.addEventListener('click', ()=>{
+        if (!confirm('Borrar todos los datos guardados en este navegador?')) return;
+        data = JSON.parse(JSON.stringify(defaultData));
+        saveData();
+      });
+
+      // helpers
+      function escapeHtml(s) {
+        return String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+      }
+
+      // Inicializar y render
+      renderAll();
+
+      // Guardado inicial si no existía
+      saveData();
+
+      // Exponer para debugging (opcional)
+      window.gymApp = {
+        load() { data = loadData(); renderAll(); },
+        clear() { data = JSON.parse(JSON.stringify(defaultData)); saveData(); },
+        data() { return data; }
+      };
+
+    })();
+  </script>
+</body>
+</html>
